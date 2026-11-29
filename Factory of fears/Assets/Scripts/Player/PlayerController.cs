@@ -1,7 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.InputSystem;
-using Unity.Hierarchy.Editor;
 
 [RequireComponent(typeof(CharacterController))]
 public class PlayerController : MonoBehaviour
@@ -13,7 +12,7 @@ public class PlayerController : MonoBehaviour
 
     [Header("Movement")]
     [SerializeField] private float walkSpeed = 5f;
-    [SerializeField] private float sprintSpeed = 8f;
+    [SerializeField] private float sprintSpeed = 6.5f;
     [SerializeField] private float gravity = -20f;
     private CharacterController controller;
     private Vector3 velocity;
@@ -28,7 +27,9 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float stamina = 90f;
     [SerializeField] private float staminaDrain = 15f;
     [SerializeField] private float staminaRegen = 6f;
+    [SerializeField] private float minSprintStamina = 20f;
     [SerializeField] private Slider staminaBar;
+    private bool isExhausted = false;
 
     [Header("Health")]
     [SerializeField] private int maxHealth = 100;
@@ -107,18 +108,31 @@ public class PlayerController : MonoBehaviour
         movement = Vector3.ClampMagnitude(movement, 1f);
 
         bool moving = movement.sqrMagnitude > 0.01f;
-        bool sprinting = sprintAction.action.IsPressed() && moving && stamina > 0f;
+        bool wantsToSprint = sprintAction.action.IsPressed() && moving;
+
+        bool sprinting = wantsToSprint && !isExhausted && stamina > 0f;
         float speed = walkSpeed;
 
         if (sprinting)
         {
             speed = sprintSpeed;
             stamina -= staminaDrain * Time.deltaTime;
+
+            if (stamina <= 0f)
+            {
+                stamina = 0f;
+                isExhausted = true;
+            }
         }
 
         else
         {
             stamina += staminaRegen * Time.deltaTime;
+
+            if (isExhausted && stamina >= minSprintStamina)
+            {
+                isExhausted = false;
+            }
         }
 
         stamina = Mathf.Clamp(stamina, 0f, maxStamina);
