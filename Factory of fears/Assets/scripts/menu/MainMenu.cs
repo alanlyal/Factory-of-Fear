@@ -12,7 +12,7 @@ public class MainMenu : MonoBehaviour
 
     public void PlayGame()
     {
-        SceneManager.LoadScene("Scene_Lobby");
+        SceneManager.LoadScene("Level_Lobby");
     }
     public void QuitGame()
     {

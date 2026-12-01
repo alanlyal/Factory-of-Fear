@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 3539127412054812198}
   - component: {fileID: 8223295999569750737}
   - component: {fileID: 7546162842925047680}
-  - component: {fileID: 7159992347293850474}
+  - component: {fileID: 4701851974497354087}
   m_Layer: 0
   m_Name: PlayerExit
   m_TagString: Untagged
@@ -108,7 +108,7 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
@@ -126,7 +126,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0d73fa405f3ee0d469419e568107087b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Core::ExitScript
---- !u!54 &7159992347293850474
+  gameManager: {fileID: 0}
+--- !u!54 &4701851974497354087
 Rigidbody:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

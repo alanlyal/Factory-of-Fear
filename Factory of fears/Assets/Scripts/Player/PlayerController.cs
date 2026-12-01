@@ -41,6 +41,8 @@ public class PlayerController : MonoBehaviour
     private float lastDamaged;
     private bool dead = false;
 
+    [Header("GameManager")]
+    [SerializeField] private GameManager gameManager;
 
     private void Start()
     {
@@ -182,6 +184,8 @@ public class PlayerController : MonoBehaviour
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
         Debug.Log("Game Over");
+
+        gameManager.OpenDeathPanel();
     }
 
     //For Health PickUp
