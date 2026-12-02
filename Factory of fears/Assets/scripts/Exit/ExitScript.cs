@@ -18,56 +18,21 @@ public class ExitScript : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("Player"))
         {
-            if(SceneManager.GetActiveScene().name == "Level_Lobby")
+            if (waveSystem.waveCleared == true)
             {
-                if (waveSystem.waveCleared == true)
-                {
-                    //"Room Cleared, Antidote Ingredient Obtained. Find the exit door." UI popup
-                    //Application.Quit(); // for now
-                    Debug.Log("Exit Requirements complete");
+                //"Room Cleared, Antidote Ingredient Obtained. Find the exit door." UI popup
+                //Application.Quit(); // for now
+                Debug.Log("Exit Requirements complete");
 
-                    gameManager.OpenRequirementsCompletePanel();
-                }
-                else
-                {
-                    ///"Room Not Cleared, keep killing until you obtain the Antidote Ingredient." UI popup
-                    Debug.Log("Exit Requirements not complete");
-
-                    gameManager.OpenRequirementsNotCompletePanel();
-                }
+                gameManager.OpenRequirementsCompletePanel();
             }
-            else if (SceneManager.GetActiveScene().name == "Level_Factory")
+            else
             {
-                //level2
+                ///"Room Not Cleared, keep killing until you obtain the Antidote Ingredient." UI popup
+                Debug.Log("Exit Requirements not complete");
 
-                if (waveSystem.waveCleared == true)
-                {
-                    //"Room Cleared, Antidote Ingredient Obtained. Find the exit door." UI popup
-                   
-                    Debug.Log("Exit Requirements complete");
-
-                    gameManager.OpenLvl2RequirementsCompletePanel();
-                }
-                else
-                {
-                    ///"Room Not Cleared, keep killing until you obtain the Antidote Ingredient." UI popup
-                    Debug.Log("Exit Requirements not complete");
-
-                    gameManager.OpenRequirementsNotCompletePanel();
-                }
-
-
+                gameManager.OpenRequirementsNotCompletePanel();
             }
-
-            
-
-            
-           
         }
     }
-
-
-    
-
-
 }
