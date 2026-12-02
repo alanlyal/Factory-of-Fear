@@ -165,10 +165,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 99d34276abc2605448db557dd0bd4b1d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Core::ZombieHealth
-  hp: 100
+  hp: 50
   damage: 10
   perShot: 10
-  perKill: 200
+  perKill: 50
   UICanvas: {fileID: 0}
   shot: 10
 --- !u!54 &6845731518680132259
