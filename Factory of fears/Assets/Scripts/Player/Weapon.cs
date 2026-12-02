@@ -1,5 +1,4 @@
 using UnityEngine;
-using static Codice.Client.Common.Connection.AskCredentialsToUser;
 
 public class Weapon : MonoBehaviour
 {
@@ -128,5 +127,15 @@ public class Weapon : MonoBehaviour
     {
         reserveAmmo += amount;
         uiCanvas.GetAmmo(ammo, reserveAmmo);
+    }
+
+    public void RefreshUI()
+    {
+        uiCanvas.GetAmmo(ammo, reserveAmmo);
+    }
+
+    private void OnDisable()
+    {
+        reloading = false;
     }
 }
