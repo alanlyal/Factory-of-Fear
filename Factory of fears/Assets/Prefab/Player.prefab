@@ -168,11 +168,13 @@ MonoBehaviour:
   stamina: 90
   staminaDrain: 15
   staminaRegen: 6
+  minSprintStamina: 20
   staminaBar: {fileID: 0}
   maxHealth: 100
   health: 100
   healthBar: {fileID: 0}
   damageCooldown: 1
+  gameManager: {fileID: 0}
 --- !u!114 &5796069467739275773
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -189,6 +191,7 @@ MonoBehaviour:
   weaponHolder: {fileID: 393751015182736800}
   shootAction: {fileID: -3922098177522759020, guid: 8a7eb90658a274d428077daba185d706, type: 3}
   reloadAction: {fileID: 1281485329278870528, guid: 8a7eb90658a274d428077daba185d706, type: 3}
+  switchAction: {fileID: -1433937672941049016, guid: 8a7eb90658a274d428077daba185d706, type: 3}
 --- !u!1 &2761998234074982913
 GameObject:
   m_ObjectHideFlags: 0
