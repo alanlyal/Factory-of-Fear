@@ -68,7 +68,7 @@ public class PlayerController : MonoBehaviour
 
     private void Update()
     {
-        if (dead) { return; }
+        if (dead || Time.timeScale == 0f) { return; }
         CameraMove();
         PlayerMove();
         UpdateUI();
