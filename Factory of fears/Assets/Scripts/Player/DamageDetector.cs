@@ -1,20 +1,16 @@
 using UnityEngine;
 
-public class DamageDetector : MonoBehaviour
+public class DamageDetector : MonoBehaviour // this was majorly changed as with out this change zombies would drain player hp
 {
     [SerializeField] private PlayerController player;
-    [SerializeField] private float damageCooldown = 1f;
-
-    private float lastDamaged;
 
     private void OnTriggerStay(Collider other)
     {
         EnemyBase enemy = other.GetComponentInParent<EnemyBase>();
 
-        if (enemy != null && Time.time >= lastDamaged + damageCooldown)
+        if (enemy != null)
         {
-            player.TakeDamage(enemy.GetDamage());
-            lastDamaged = Time.time;
+            enemy.GetNextHit(player); // apply damage using the enemy cooldown
         }
     }
 }
