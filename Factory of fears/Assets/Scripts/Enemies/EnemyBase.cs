@@ -4,12 +4,14 @@ using UnityEngine.AI;
 
 //ALL ENEMIES INHERIT ENEMYBASE
 //HEALTH AND DAMAGE SETTINGS CHANGED IN EDITOR
+
+// animator != null is for if your using zombieV2
 public class EnemyBase : MonoBehaviour
 {
     [Header("Enemy Settings")]
     [SerializeField] protected int hp = 30;
     [SerializeField] protected int damage = 10;
-    [SerializeField] protected float damageCooldown = 3; // 3 second cooldown
+    [SerializeField] protected float damageCooldown = 2; // 2 second cooldown
 
     [Header("Score Settings")]
     [SerializeField] protected int perShot = 10;
@@ -24,10 +26,12 @@ public class EnemyBase : MonoBehaviour
      private Animator animator;
     private bool isDead;
    private NavMeshAgent zombieAgent;
+    private CapsuleCollider zombieHitbox;
     public void Start()
     {
         animator = GetComponentInChildren<Animator>();
         zombieAgent = GetComponent<NavMeshAgent>();
+        zombieHitbox = GetComponent<CapsuleCollider>();
     }
     public void Update()
     {
@@ -43,12 +47,12 @@ public class EnemyBase : MonoBehaviour
         {
             return false;
         }
-        nextDamageHit = Time.time + damageCooldown; // apply damage in real time with the cooldown timer
         player.TakeDamage(damage);
         if (animator != null)
         {
             animator.SetTrigger("attack"); // checks the condition to allow the zombie to play the attack animation
         }
+        nextDamageHit = Time.time + damageCooldown; // apply damage in real time with the cooldown timer
         return true;
     }
     public int GetDamage()
@@ -58,6 +62,10 @@ public class EnemyBase : MonoBehaviour
 
     public virtual void TakeDamage(int amount)
     {
+        if (isDead)
+        {
+            return;
+        }
         hp -= amount;
         UICanvas.givePoints(perShot);
 
@@ -69,7 +77,9 @@ public class EnemyBase : MonoBehaviour
             {
                 animator.SetTrigger("dead"); // plays the dead animation
             }
-            Destroy(gameObject, 2.5f);// added 2.5f just we the player can say the zombie dying animation 
+            zombieAgent.enabled = false; // disable navMeshAgent when zombie dies
+            zombieHitbox.enabled = false; // disables the collider so the player doesnt get stuck on a dead body
+            Destroy(gameObject, 2f);// added 2f just we the player can say the zombie dying animation 
            
         }
     }
