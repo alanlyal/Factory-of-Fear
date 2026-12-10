@@ -213,8 +213,8 @@ MonoBehaviour:
   weaponHolder: {fileID: 393751015182736800}
   jabDistance: 0.25
   jabTime: 0.1
-  swingSound: {fileID: 0}
-  hitSound: {fileID: 0}
+  swingSound: {fileID: 8300000, guid: afe80d867ef6b8c4fa45b07f1f99533c, type: 3}
+  hitSound: {fileID: 8300000, guid: 3ba5e26ab3bf72d4697e4b3b1e340933, type: 3}
 --- !u!1 &2761998234074982913
 GameObject:
   m_ObjectHideFlags: 0
@@ -420,7 +420,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Core::DamageDetector
   player: {fileID: 2191238891254893538}
-  damageCooldown: 0.25
 --- !u!1 &4191077038327755333
 GameObject:
   m_ObjectHideFlags: 0
@@ -461,6 +460,22 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 393751015182736800}
     m_Modifications:
+    - target: {fileID: 1612532386777686091, guid: 04f5a059ae850934f8f1fa9e617f30e6, type: 3}
+      propertyPath: fireSound
+      value: 
+      objectReference: {fileID: 8300000, guid: 0addcc409a57b4a43b86a3d2310ac5b4, type: 3}
+    - target: {fileID: 1612532386777686091, guid: 04f5a059ae850934f8f1fa9e617f30e6, type: 3}
+      propertyPath: emptySound
+      value: 
+      objectReference: {fileID: 8300000, guid: 0c187ee2790c74c4e9985aa1ee1a12d5, type: 3}
+    - target: {fileID: 1612532386777686091, guid: 04f5a059ae850934f8f1fa9e617f30e6, type: 3}
+      propertyPath: reloadSound
+      value: 
+      objectReference: {fileID: 8300000, guid: 125edb9e36f963249bc792cca38492b1, type: 3}
+    - target: {fileID: 1612532386777686091, guid: 04f5a059ae850934f8f1fa9e617f30e6, type: 3}
+      propertyPath: reloadEmptySound
+      value: 
+      objectReference: {fileID: 8300000, guid: c565065df3907944b8b58f0d27066ba8, type: 3}
     - target: {fileID: 3181024666359409333, guid: 04f5a059ae850934f8f1fa9e617f30e6, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.15
