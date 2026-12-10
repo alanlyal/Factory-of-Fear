@@ -171,6 +171,9 @@ MonoBehaviour:
   staminaRegen: 6
   minSprintStamina: 20
   staminaBar: {fileID: 0}
+  walkClip: {fileID: 8300000, guid: 74abbbf1b1724e34b894191db38e10a0, type: 3}
+  runClip: {fileID: 8300000, guid: d2add02f58e61e640aba3ae9110591cb, type: 3}
+  footstepVolume: 0.5
   maxHealth: 100
   health: 100
   healthBar: {fileID: 0}

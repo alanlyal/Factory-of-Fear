@@ -31,6 +31,12 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private Slider staminaBar;
     private bool isExhausted = false;
 
+    [Header("Footsteps")]
+    [SerializeField] private AudioClip walkClip;
+    [SerializeField] private AudioClip runClip;
+    [SerializeField] private float footstepVolume = 0.5f;
+    private AudioSource footstepSource;
+
     [Header("Health")]
     [SerializeField] private int maxHealth = 100;
     [SerializeField] private int health = 100;
@@ -64,11 +70,20 @@ public class PlayerController : MonoBehaviour
 
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
+
+        footstepSource = gameObject.AddComponent<AudioSource>();
+        footstepSource.loop = true;
+        footstepSource.playOnAwake = false;
+        footstepSource.spatialBlend = 0f;
+        footstepSource.volume = footstepVolume;
     }
 
     private void Update()
     {
-        if (dead || Time.timeScale == 0f) { return; }
+        if (dead || Time.timeScale == 0f) { 
+            UpdateFootsteps(false, false);
+            return; 
+        }
         CameraMove();
         PlayerMove();
         UpdateUI();
@@ -147,6 +162,31 @@ public class PlayerController : MonoBehaviour
 
         velocity.y += gravity * Time.deltaTime;
         controller.Move(velocity * Time.deltaTime);
+        
+        UpdateFootsteps(moving && controller.isGrounded, sprinting);
+    }
+
+        private void UpdateFootsteps(bool moving, bool sprinting)
+    {
+        if (footstepSource == null) return;
+
+        if (!moving)
+        {
+            if (footstepSource.isPlaying) footstepSource.Stop();
+            return;
+        }
+
+        AudioClip clip = sprinting ? runClip : walkClip;
+
+        if (footstepSource.clip != clip)
+        {
+            footstepSource.clip = clip;
+            footstepSource.Play();
+        }
+        else if (!footstepSource.isPlaying)
+        {
+            footstepSource.Play();
+        }
     }
 
     private void UpdateUI()
