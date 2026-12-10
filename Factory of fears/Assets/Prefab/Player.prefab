@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 7671853785731906964}
   - component: {fileID: 2191238891254893538}
   - component: {fileID: 5796069467739275773}
+  - component: {fileID: 562236978541113236}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -192,6 +193,28 @@ MonoBehaviour:
   shootAction: {fileID: -3922098177522759020, guid: 8a7eb90658a274d428077daba185d706, type: 3}
   reloadAction: {fileID: 1281485329278870528, guid: 8a7eb90658a274d428077daba185d706, type: 3}
   switchAction: {fileID: -1433937672941049016, guid: 8a7eb90658a274d428077daba185d706, type: 3}
+--- !u!114 &562236978541113236
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 296698749218195633}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d1a3efe6d699a3945959836b94dc9355, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Core::PlayerMelee
+  meleeAction: {fileID: 8825908053373395306, guid: 8a7eb90658a274d428077daba185d706, type: 3}
+  damage: 25
+  range: 2
+  radius: 0.5
+  cooldown: 0.8
+  weaponHolder: {fileID: 393751015182736800}
+  jabDistance: 0.25
+  jabTime: 0.1
+  swingSound: {fileID: 0}
+  hitSound: {fileID: 0}
 --- !u!1 &2761998234074982913
 GameObject:
   m_ObjectHideFlags: 0
