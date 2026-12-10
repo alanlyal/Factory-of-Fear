@@ -26,5 +26,15 @@ public class ZombieSystem : EnemyBase
 
         }
     }
+
+    public override void TakeDamage(int amount)
+    {
+        base.TakeDamage(amount);
+        if (hp <= 0 && dead == false)
+        {
+            dead = true;
+            waveSystem.EnemyKilled();
+        }
+    }
 }
 
