@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 7671853785731906964}
   - component: {fileID: 2191238891254893538}
   - component: {fileID: 5796069467739275773}
+  - component: {fileID: 562236978541113236}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -170,6 +171,9 @@ MonoBehaviour:
   staminaRegen: 6
   minSprintStamina: 20
   staminaBar: {fileID: 0}
+  walkClip: {fileID: 8300000, guid: 74abbbf1b1724e34b894191db38e10a0, type: 3}
+  runClip: {fileID: 8300000, guid: d2add02f58e61e640aba3ae9110591cb, type: 3}
+  footstepVolume: 0.5
   maxHealth: 100
   health: 100
   healthBar: {fileID: 0}
@@ -192,6 +196,28 @@ MonoBehaviour:
   shootAction: {fileID: -3922098177522759020, guid: 8a7eb90658a274d428077daba185d706, type: 3}
   reloadAction: {fileID: 1281485329278870528, guid: 8a7eb90658a274d428077daba185d706, type: 3}
   switchAction: {fileID: -1433937672941049016, guid: 8a7eb90658a274d428077daba185d706, type: 3}
+--- !u!114 &562236978541113236
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 296698749218195633}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d1a3efe6d699a3945959836b94dc9355, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Core::PlayerMelee
+  meleeAction: {fileID: 8825908053373395306, guid: 8a7eb90658a274d428077daba185d706, type: 3}
+  damage: 25
+  range: 2
+  radius: 0.5
+  cooldown: 0.8
+  weaponHolder: {fileID: 393751015182736800}
+  jabDistance: 0.25
+  jabTime: 0.1
+  swingSound: {fileID: 8300000, guid: afe80d867ef6b8c4fa45b07f1f99533c, type: 3}
+  hitSound: {fileID: 8300000, guid: 3ba5e26ab3bf72d4697e4b3b1e340933, type: 3}
 --- !u!1 &2761998234074982913
 GameObject:
   m_ObjectHideFlags: 0
@@ -397,7 +423,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Core::DamageDetector
   player: {fileID: 2191238891254893538}
-  damageCooldown: 0.25
 --- !u!1 &4191077038327755333
 GameObject:
   m_ObjectHideFlags: 0
@@ -438,6 +463,22 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 393751015182736800}
     m_Modifications:
+    - target: {fileID: 1612532386777686091, guid: 04f5a059ae850934f8f1fa9e617f30e6, type: 3}
+      propertyPath: fireSound
+      value: 
+      objectReference: {fileID: 8300000, guid: 0addcc409a57b4a43b86a3d2310ac5b4, type: 3}
+    - target: {fileID: 1612532386777686091, guid: 04f5a059ae850934f8f1fa9e617f30e6, type: 3}
+      propertyPath: emptySound
+      value: 
+      objectReference: {fileID: 8300000, guid: 0c187ee2790c74c4e9985aa1ee1a12d5, type: 3}
+    - target: {fileID: 1612532386777686091, guid: 04f5a059ae850934f8f1fa9e617f30e6, type: 3}
+      propertyPath: reloadSound
+      value: 
+      objectReference: {fileID: 8300000, guid: 125edb9e36f963249bc792cca38492b1, type: 3}
+    - target: {fileID: 1612532386777686091, guid: 04f5a059ae850934f8f1fa9e617f30e6, type: 3}
+      propertyPath: reloadEmptySound
+      value: 
+      objectReference: {fileID: 8300000, guid: c565065df3907944b8b58f0d27066ba8, type: 3}
     - target: {fileID: 3181024666359409333, guid: 04f5a059ae850934f8f1fa9e617f30e6, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.15

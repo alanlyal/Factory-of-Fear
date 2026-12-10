@@ -19,6 +19,14 @@ public class Weapon : MonoBehaviour
     [Header("Animation")]
     [SerializeField] private Animator animator;
 
+    
+    [Header("Sounds")]
+    [SerializeField] private AudioClip fireSound;
+    [SerializeField] private AudioClip emptySound;
+    [SerializeField] private AudioClip reloadSound;
+    [SerializeField] private AudioClip reloadEmptySound;
+    private AudioSource audioSource;
+
     private UIManager uiCanvas;
     private float fireTimer;
     private float reloadTimer;
@@ -26,8 +34,11 @@ public class Weapon : MonoBehaviour
 
     private void Awake()
     {
-
         uiCanvas = FindAnyObjectByType<UIManager>();
+        audioSource = GetComponent<AudioSource>();
+        if (audioSource == null) audioSource = gameObject.AddComponent<AudioSource>();
+        audioSource.playOnAwake = false;
+        audioSource.spatialBlend = 0f;
     }
     private void Start()
     {
@@ -58,6 +69,8 @@ public class Weapon : MonoBehaviour
 
         if (ammo <= 0)
         {
+            PlaySound(emptySound);
+            fireTimer = fireRate;
             StartReload(); 
             return;
         }
@@ -66,6 +79,7 @@ public class Weapon : MonoBehaviour
         {
             SpawnBullet();
         }
+        PlaySound(fireSound);
 
         ammo--;
         fireTimer = fireRate;
@@ -92,6 +106,7 @@ public class Weapon : MonoBehaviour
 
         reloading = true;
         reloadTimer = reloadTime;
+        PlaySound(ammo > 0 ? reloadSound : reloadEmptySound);
 
         if (animator != null)
         {
@@ -132,6 +147,11 @@ public class Weapon : MonoBehaviour
     public void RefreshUI()
     {
         uiCanvas.GetAmmo(ammo, reserveAmmo);
+    }
+
+    private void PlaySound(AudioClip clip)
+    {
+        if (clip != null) audioSource.PlayOneShot(clip);
     }
 
     private void OnDisable()

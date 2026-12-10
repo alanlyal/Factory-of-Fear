@@ -16,6 +16,7 @@ GameObject:
   - component: {fileID: 4983487019324281795}
   - component: {fileID: 6871619189628620932}
   - component: {fileID: 6845731518680132259}
+  - component: {fileID: 5080416226885254324}
   m_Layer: 0
   m_Name: zombieV1
   m_TagString: Untagged
@@ -199,3 +200,27 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!114 &5080416226885254324
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 14577119033456996}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ce83bfc30bb222243965d5dc02a44001, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Core::ZombieSounds
+  groans: []
+  hurtSounds:
+  - {fileID: 8300000, guid: ead9439cc21260d44b99cc5037814e27, type: 3}
+  - {fileID: 8300000, guid: 172f576bc4226094180d5993f9325d57, type: 3}
+  - {fileID: 8300000, guid: 26c5b6d560a62c946accc4e4207b66cc, type: 3}
+  - {fileID: 8300000, guid: 37e08e3552104a248a91d21d637ef2f4, type: 3}
+  deathSound: {fileID: 8300000, guid: 3ba5e26ab3bf72d4697e4b3b1e340933, type: 3}
+  attackSound: {fileID: 8300000, guid: 87f68829fe92fdf4fbdc235d14dada77, type: 3}
+  minGroanDelay: 4
+  maxGroanDelay: 9
+  volume: 0.8
+  hearingDistance: 20

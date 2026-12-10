@@ -27,11 +27,13 @@ public class EnemyBase : MonoBehaviour
     private bool isDead;
    private NavMeshAgent zombieAgent;
     private CapsuleCollider zombieHitbox;
+    private ZombieSounds sounds;
     public void Start()
     {
         animator = GetComponentInChildren<Animator>();
         zombieAgent = GetComponent<NavMeshAgent>();
         zombieHitbox = GetComponent<CapsuleCollider>();
+        sounds = GetComponent<ZombieSounds>();
     }
     public void Update()
     {
@@ -48,6 +50,7 @@ public class EnemyBase : MonoBehaviour
             return false;
         }
         player.TakeDamage(damage);
+        if (sounds != null) sounds.PlayAttack();
         if (animator != null)
         {
             animator.SetTrigger("attack"); // checks the condition to allow the zombie to play the attack animation
@@ -67,6 +70,11 @@ public class EnemyBase : MonoBehaviour
             return;
         }
         hp -= amount;
+        if (sounds != null)
+        {
+            if (hp <= 0) sounds.PlayDeath();
+            else sounds.PlayHurt();
+        }
         UICanvas.givePoints(perShot);
 
         if (hp <= 0)
