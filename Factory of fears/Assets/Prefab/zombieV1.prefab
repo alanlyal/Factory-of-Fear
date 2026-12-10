@@ -167,6 +167,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Core::ZombieHealth
   hp: 50
   damage: 10
+  damageCooldown: 3
   perShot: 10
   perKill: 50
   UICanvas: {fileID: 0}

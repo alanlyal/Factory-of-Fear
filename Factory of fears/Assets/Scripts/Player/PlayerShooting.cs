@@ -41,24 +41,27 @@ public class PlayerShooting : MonoBehaviour
 
     private void Update()
     {
-        if (switchAction.action.WasPressedThisFrame())
+        if (Time.timeScale != 0)
         {
-            SwitchWeapon();
-        }
+            if (switchAction.action.WasPressedThisFrame())
+            {
+                SwitchWeapon();
+            }
 
-        if (currentWeapon == null)
-        {
-            return;
-        }
+            if (currentWeapon == null)
+            {
+                return;
+            }
 
-        if (reloadAction.action.WasPressedThisFrame())
-        {
-            currentWeapon.StartReload();
-        }
+            if (reloadAction.action.WasPressedThisFrame())
+            {
+                currentWeapon.StartReload();
+            }
 
-        if (shootAction.action.IsPressed())
-        {
-            currentWeapon.Shoot();
+            if (shootAction.action.IsPressed())
+            {
+                currentWeapon.Shoot();
+            }
         }
     }
 

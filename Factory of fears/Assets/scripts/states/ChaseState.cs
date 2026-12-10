@@ -11,11 +11,15 @@ namespace Core.FSM
         }
         public override void Enter()
         {
-            meshRenderer.material.color = Color.red;
+            //meshRenderer.material.color = Color.red;
             agent.isStopped = false;
         }
         public override void Update()
         {
+            if (!agent.enabled) // addition made for EnemyBase this isnt needed but in the editor and error pops up as it not happy about me turning all agent
+            {
+                return;
+            }
             agent.SetDestination(player.position);
         }
     }
